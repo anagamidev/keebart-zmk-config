@@ -7,10 +7,12 @@
 #
 ---
 include:
+  # raw_hid_adapter: sends layer changes to the PC. Left half only, it talks to the PC.
   - board: corne_choc_pro_left
     snippet: studio-rpc-usb-uart
-    shield: nice_view
+    shield: nice_view raw_hid_adapter
     cmake-args: -DCONFIG_ZMK_STUDIO=y
+    artifact-name: corne_choc_pro_left-layer-events
   - board: corne_choc_pro_right
     shield: nice_view
     snippet: studio-rpc-usb-uart
@@ -18,6 +20,7 @@ include:
   - board: corne_choc_pro_left
     shield: settings_reset
     snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_KEYPEEK_LAYER_NOTIFIER=n
   - board: corne_choc_pro_right
     shield: settings_reset
     snippet: studio-rpc-usb-uart
